@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaundryXpress - Hostel Laundry Service</title>
+    <style>
+        :root {
+            --blue: #00337a;
+            --orange: #e37932;
+            --light: #f5f8fc;
+            --white: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --line: #d7e1ec;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0, 51, 122, 0.08);
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.22s ease;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+            background: #edf2fb;
+        }
+
+        .hero {
+            padding: 36px 0 28px;
+        }
+
+        .hero-box {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        h1 {
+            font-size: clamp(1.6rem, 4vw, 2.3rem);
+            margin-bottom: 10px;
+            color: var(--blue);
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #d96b25;
+        }
+
+        .quick-info {
+            background: #edf3fb;
+            border: 1px solid #cbd9ea;
+            border-radius: 14px;
+            padding: 16px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .quick-info h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--blue);
+        }
+
+        .quick-info ul {
+            padding-left: 18px;
+            color: #334155;
+            font-size: 0.95rem;
+            display: grid;
+            gap: 7px;
+        }
+
+        section {
+            padding: 18px 0 24px;
+        }
+
+        .section-head {
+            margin-bottom: 12px;
+        }
+
+        .section-head h2 {
+            font-size: 1.5rem;
+            color: var(--blue);
+            margin-bottom: 4px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 18px rgba(0, 51, 122, 0.10);
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            color: #1e3a8a;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .price {
+            color: var(--blue);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+            color: #334155;
+            font-size: 0.95rem;
+            display: grid;
+            gap: 5px;
+        }
+
+        .card.dark {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #eef4ff;
+        }
+
+        .card.dark h3,
+        .card.dark .price {
+            color: #ffffff;
+        }
+
+        .card.dark p,
+        .card.dark ul,
+        .card.dark small {
+            color: #dbe7ff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 14px;
+        }
+
+        form {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #c7d3e2;
+            border-radius: 9px;
+            padding: 10px;
+            font: inherit;
+            background: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7ea2d3;
+            box-shadow: 0 0 0 3px rgba(0, 51, 122, 0.12);
+        }
+
+        .help {
+            background: #fff5ee;
+            border: 1px solid #f3d4be;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .help h3 {
+            color: #9a3412;
+            margin-bottom: 8px;
+        }
+
+        .help p {
+            margin-bottom: 8px;
+            color: #7c2d12;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 10px;
+            border-top: 1px solid var(--line);
+            background: #eef3fa;
+            color: #475569;
+            text-align: center;
+            padding: 14px 0 22px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-box,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grid3,
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container topbar">
+            <div class="logo">LaundryXpress</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#plans">Plans</a>
+                <a href="#book">Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-box">
+                <div>
+                    <h1>Easy Laundry Service for Hostel Students</h1>
+                    <p>Book your laundry pickup, choose a plan, and get clothes back on time. No need to spend your weekend washing by hand.</p>
+                    <a href="#book" class="btn">Book Laundry Slot</a>
+                </div>
+                <aside class="quick-info">
+                    <h3>Quick Details</h3>
+                    <ul>
+                        <li>Pickup from hostel block</li>
+                        <li>Self wash machine available</li>
+                        <li>UPI payment supported</li>
+                        <li>Student friendly monthly plans</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section id="services" style="animation: fadeUp 0.65s ease both;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>How It Works</h2>
+                    <p>Simple process in 3 steps.</p>
+                </div>
+                <div class="grid3">
+                    <article class="card">
+                        <h3>1. Submit Form</h3>
+                        <p>Fill basic details, hostel block, and preferred date.</p>
+                    </article>
+                    <article class="card">
+                        <h3>2. We Wash</h3>
+                        <p>Clothes are washed, dried, and folded carefully.</p>
+                    </article>
+                    <article class="card">
+                        <h3>3. Delivery</h3>
+                        <p>Clean clothes are delivered back at your block.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="plans" style="animation: fadeUp 0.75s ease both;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Plans and Pricing</h2>
+                    <p>Choose one-time self wash or monthly subscription.</p>
+                </div>
+                <div class="grid3">
+                    <article class="card">
+                        <h3>Quick Wash</h3>
+                        <p class="price">Rs 20</p>
+                        <ul>
+                            <li>15 minute cycle</li>
+                            <li>Light load</li>
+                            <li>Detergent not included</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Standard Plan</h3>
+                        <p class="price">Rs 259 / month</p>
+                        <ul>
+                            <li>Up to 25 pairs</li>
+                            <li>Wash + fold + iron</li>
+                            <li>Priority service</li>
+                        </ul>
+                    </article>
+                    <article class="card dark">
+                        <h3>Unit Timings</h3>
+                        <p><small>Machine Access</small></p>
+                        <p class="price">24 x 7</p>
+                        <ul>
+                            <li>Payment: UPI</li>
+                            <li>Support: 7 AM - 10 PM</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="book" style="animation: fadeUp 0.85s ease both;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Book Your Slot</h2>
+                    <p>Fill the form below to request pickup.</p>
+                </div>
+                <div class="contact-grid">
+                    <form action="#" method="post">
+                        <div class="row">
+                            <div class="field">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="field">
+                                <label for="hostel">Hostel Block</label>
+                                <select id="hostel" name="hostel" required>
+                                    <option value="">Select</option>
+                                    <option>Azad Bhawan</option>
+                                    <option>Atal Bhawan</option>
+                                    <option>Tagore Bhawan</option>
+                                    <option>Shastri Bhawan</option>
+                                    <option>Sarojini Bhawan</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="room">Room Number</label>
+                                <input type="text" id="room" name="room" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="service">Service Type</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select</option>
+                                <option>Basic Plan (Rs 159)</option>
+                                <option>Standard Plan (Rs 259)</option>
+                                <option>Premium Plan (Rs 349)</option>
+                                <option>Self Wash Reservation</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="note">Extra Note (optional)</label>
+                            <textarea id="note" name="note" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn">Submit Booking</button>
+                    </form>
+
+                    <aside class="help">
+                        <h3>Support</h3>
+                        <p><strong>WhatsApp:</strong> +91 98765 43210</p>
+                        <p><strong>Email:</strong> support@laundryx.com</p>
+                        <p>Please keep your student ID ready during pickup.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">&copy; 2026 LaundryXpress - Web Development Project</div>
+    </footer>
+</body>
+</html>
+
+
+
+
+
